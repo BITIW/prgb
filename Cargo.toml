@@ -1,0 +1,28 @@
+[package]
+name = "prgb"
+version = "0.1.0"
+edition = "2024"
+description = "A headerless planar RGB8 image format, codec, converter, and terminal viewer"
+license = "MIT"
+keywords = ["image", "rgb", "codec", "no-std", "zero-copy"]
+categories = ["multimedia::images", "no-std"]
+
+[features]
+default = ["cli"]
+cli = ["dep:image"]
+
+[lib]
+name = "prgb"
+path = "src/lib.rs"
+
+[[bin]]
+name = "prgb"
+path = "src/main.rs"
+required-features = ["cli"]
+
+[dependencies]
+image = { version = "0.25.10", optional = true }
+
+[profile.release]
+lto = "thin"
+strip = true
